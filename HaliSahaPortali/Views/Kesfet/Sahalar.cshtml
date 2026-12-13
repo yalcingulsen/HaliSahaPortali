@@ -1,0 +1,70 @@
+@model List<HaliSahaPortali.Models.Saha>
+@{
+    ViewData["Title"] = "Sahalar";
+    var zeminler = ViewBag.Zeminler as List<string> ?? new List<string>();
+    bool? kapali = ViewBag.Kapali;
+}
+ 
+<h2 class="mb-3">Sahalar</h2>
+ 
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <select name="zemin" class="form-select">
+            <option value="">Tüm zeminler</option>
+            @foreach (var z in zeminler)
+            {
+                <option value="@z" selected="@(z == (string?)ViewBag.Zemin)">@z</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="kapali" class="form-select">
+            <option value="">Kapalı / Açık fark etmez</option>
+            <option value="true" selected="@(kapali == true)">Kapalı</option>
+            <option value="false" selected="@(kapali == false)">Açık</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="maxUcret" value="@ViewBag.MaxUcret" class="form-control" placeholder="En fazla ücret (TL)" min="0" />
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-success w-100">Filtrele</button>
+        <a asp-action="Sahalar" class="btn btn-outline-secondary">Temizle</a>
+    </div>
+</form>
+ 
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aramana uygun saha bulunamadı.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Saha</th>
+                    <th>Tesis</th>
+                    <th>Zemin</th>
+                    <th>Kapalı / Açık</th>
+                    <th>Saatlik Ücret</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.Ad</td>
+                        <td>@s.Tesis?.Ad (@s.Tesis?.Ilce)</td>
+                        <td>@s.ZeminTuru</td>
+                        <td>@(s.KapaliMi ? "Kapalı" : "Açık")</td>
+                        <td>@s.SaatlikUcret.ToString("N0") TL</td>
+                        <td><a asp-action="TesisDetay" asp-route-id="@s.TesisId" class="btn btn-sm btn-outline-success">Tesis</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+ 

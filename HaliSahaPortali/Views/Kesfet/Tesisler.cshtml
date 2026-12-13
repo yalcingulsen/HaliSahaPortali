@@ -1,0 +1,51 @@
+@model List<HaliSahaPortali.Models.Tesis>
+@{
+    ViewData["Title"] = "Tesisler";
+    var ilceler = ViewBag.Ilceler as List<string> ?? new List<string>();
+}
+ 
+<h2 class="mb-3">Tesisler</h2>
+ 
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="ara" value="@ViewBag.Ara" class="form-control" placeholder="Tesis adı ara..." />
+    </div>
+    <div class="col-md-4">
+        <select name="ilce" class="form-select">
+            <option value="">Tüm ilçeler</option>
+            @foreach (var i in ilceler)
+            {
+                <option value="@i" selected="@(i == (string?)ViewBag.Ilce)">@i</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-success w-100">Filtrele</button>
+        <a asp-action="Tesisler" class="btn btn-outline-secondary">Temizle</a>
+    </div>
+</form>
+ 
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aramana uygun tesis bulunamadı.</div>
+}
+ 
+<div class="row">
+    @foreach (var t in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@t.Ad</h5>
+                    <p class="card-text text-muted mb-1">İlçe: @t.Ilce</p>
+                    <p class="card-text mb-1">Telefon: @t.Telefon</p>
+                    <p class="card-text"><small>@t.Sahalar.Count saha</small></p>
+                </div>
+                <div class="card-footer bg-white">
+                    <a asp-action="TesisDetay" asp-route-id="@t.Id" class="btn btn-sm btn-outline-success">Detay</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+ 

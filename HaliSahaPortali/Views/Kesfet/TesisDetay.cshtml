@@ -1,0 +1,53 @@
+@model HaliSahaPortali.Models.Tesis
+@{
+    ViewData["Title"] = Model.Ad;
+}
+ 
+<a asp-action="Tesisler" class="btn btn-sm btn-outline-secondary mb-3">&larr; Tesislere dön</a>
+ 
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="card-title">@Model.Ad</h2>
+        <p class="mb-1"><strong>İlçe:</strong> @Model.Ilce</p>
+        <p class="mb-1"><strong>Adres:</strong> @Model.Adres</p>
+        <p class="mb-1"><strong>Telefon:</strong> @Model.Telefon</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Aciklama))
+        {
+            <p class="mt-2 text-muted">@Model.Aciklama</p>
+        }
+    </div>
+</div>
+ 
+<h4>Sahalar</h4>
+ 
+@if (!Model.Sahalar.Any())
+{
+    <div class="alert alert-info">Bu tesise henüz saha eklenmemiş.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Saha</th>
+                    <th>Zemin</th>
+                    <th>Kapalı / Açık</th>
+                    <th>Saatlik Ücret</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model.Sahalar.OrderBy(x => x.Ad))
+                {
+                    <tr>
+                        <td>@s.Ad</td>
+                        <td>@s.ZeminTuru</td>
+                        <td>@(s.KapaliMi ? "Kapalı" : "Açık")</td>
+                        <td>@s.SaatlikUcret.ToString("N0") TL</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+ 
