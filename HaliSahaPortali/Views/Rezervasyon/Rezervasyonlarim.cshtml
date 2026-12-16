@@ -1,0 +1,55 @@
+@model IEnumerable<HaliSahaPortali.Models.Rezervasyon>
+@{
+    ViewData["Title"] = "Rezervasyonlarım";
+}
+
+<h2>Rezervasyonlarım</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<a asp-action="Olustur" class="btn btn-success mb-3">Yeni Rezervasyon</a>
+
+@if (!Model.Any())
+{
+    <p>Henüz rezervasyonun yok.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Saha</th><th>Tarih</th><th>Saat</th><th>Durum</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Saha?.Ad</td>
+                    <td>@r.Tarih.ToString("dd.MM.yyyy")</td>
+                    <td>@r.BaslangicSaati.ToString("00"):00</td>
+                    <td>
+                        @if (r.IptalEdildi)
+                        {
+                            <span class="badge bg-secondary">İptal</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Aktif</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!r.IptalEdildi && r.Tarih >= DateOnly.FromDateTime(DateTime.Today))
+                        {
+                            <form asp-action="Iptal" asp-route-id="@r.Id" method="post"
+                                  onsubmit="return confirm('Rezervasyonu iptal etmek istiyor musun?');">
+                                <button type="submit" class="btn btn-sm btn-danger">İptal Et</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

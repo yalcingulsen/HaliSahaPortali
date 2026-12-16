@@ -1,0 +1,36 @@
+@model HaliSahaPortali.Models.Rezervasyon
+@{
+    ViewData["Title"] = "Rezervasyon Yap";
+}
+
+<h2>Rezervasyon Yap</h2>
+
+<form asp-action="Olustur" method="post" class="col-md-5">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="SahaId" class="form-label">Saha</label>
+        <select asp-for="SahaId" asp-items="ViewBag.SahaId" class="form-select">
+            <option value="">-- Saha seçin --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Tarih" class="form-label">Tarih</label>
+        <input asp-for="Tarih" type="date" class="form-control" />
+        <span asp-validation-for="Tarih" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BaslangicSaati" class="form-label">Saat</label>
+        <select asp-for="BaslangicSaati" class="form-select">
+            @for (int s = 8; s <= 23; s++)
+            {
+                <option value="@s">@s.ToString("00"):00 - @((s + 1) % 24).ToString("00"):00</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Rezervasyon Yap</button>
+    <a asp-action="Rezervasyonlarim" class="btn btn-secondary">Rezervasyonlarım</a>
+</form>

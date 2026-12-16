@@ -1,0 +1,24 @@
+@model IEnumerable<HaliSahaPortali.Models.Rezervasyon>
+@{
+    ViewData["Title"] = "Tüm Rezervasyonlar";
+}
+
+<h2>Tüm Rezervasyonlar (Admin)</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Kullanıcı</th><th>Saha</th><th>Tarih</th><th>Saat</th><th>Durum</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Kullanici?.Email</td>
+                <td>@r.Saha?.Ad</td>
+                <td>@r.Tarih.ToString("dd.MM.yyyy")</td>
+                <td>@r.BaslangicSaati.ToString("00"):00</td>
+                <td>@(r.IptalEdildi ? "İptal" : "Aktif")</td>
+            </tr>
+        }
+    </tbody>
+</table>

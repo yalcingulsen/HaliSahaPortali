@@ -38,6 +38,37 @@
 <a class="nav-link text-dark" asp-area="" asp-controller="Kesfet" asp-action="Sahalar">Sahalar</a>
                         
 </li>
+                        
+@if (User.Identity?.IsAuthenticated == true)
+                        
+{
+                            
+<li class="nav-item">
+                                
+<a class="nav-link text-dark" asp-area="" asp-controller="Rezervasyon" asp-action="Olustur">Rezervasyon Yap</a>
+                            
+</li>
+                            
+<li class="nav-item">
+                                
+<a class="nav-link text-dark" asp-area="" asp-controller="Rezervasyon" asp-action="Rezervasyonlarim">Rezervasyonlarım</a>
+                            
+</li>
+                        
+}
+                        
+@if (User.IsInRole("Admin"))
+                        
+{
+                            
+<li class="nav-item">
+                                
+<a class="nav-link text-dark" asp-area="" asp-controller="Rezervasyon" asp-action="Tumu">Tüm Rezervasyonlar</a>
+                            
+</li>
+                        
+}
+
 
                         @if (User.IsInRole("Admin"))
                         {
