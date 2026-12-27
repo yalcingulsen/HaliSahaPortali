@@ -1,0 +1,44 @@
+@model IEnumerable<HaliSahaPortali.Models.Yorum>
+@{
+    ViewData["Title"] = "Yorumları Yönet";
+}
+
+<h2>Yorumları Yönet (Admin)</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Henüz yorum yok.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr><th>Tesis</th><th>Kullanıcı</th><th>Puan</th><th>Yorum</th><th>Tarih</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var y in Model)
+                {
+                    <tr>
+                        <td>@y.Tesis?.Ad</td>
+                        <td>@y.Kullanici?.Email</td>
+                        <td>@y.Puan / 5</td>
+                        <td>@y.Metin</td>
+                        <td>@y.Tarih.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                        <td>
+                            <form asp-action="Sil" asp-route-id="@y.Id" method="post"
+                                  onsubmit="return confirm('Yorum silinsin mi?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

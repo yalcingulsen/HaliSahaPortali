@@ -50,4 +50,67 @@ else
         </table>
     </div>
 }
- 
+
+<h4 class="mt-4">Puan ve Yorumlar</h4>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (!Model.Yorumlar.Any())
+{
+    <p class="text-muted">Bu tesise henüz yorum yapılmamış.</p>
+}
+else
+{
+    <p><strong>Ortalama: @Model.Yorumlar.Average(y => y.Puan).ToString("0.0") / 5</strong> (@Model.Yorumlar.Count yorum)</p>
+
+    foreach (var y in Model.Yorumlar.OrderByDescending(x => x.Tarih))
+    {
+        // E-postanın tamamı görünmesin diye sadece baş kısmını yazıyoruz
+        var ad = (y.Kullanici?.Email ?? "Kullanıcı").Split('@')[0];
+        <div class="card mb-2">
+            <div class="card-body py-2">
+                <div class="d-flex justify-content-between flex-wrap">
+                    <strong>@ad</strong>
+                    <small class="text-muted">@y.Tarih.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                </div>
+                <div class="text-warning">@(new string('★', y.Puan) + new string('☆', 5 - y.Puan))</div>
+                <p class="mb-0 text-break">@y.Metin</p>
+            </div>
+        </div>
+    }
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <h5 class="mt-4">Yorum Yap</h5>
+    <form asp-controller="Yorum" asp-action="Ekle" method="post" class="col-md-6">
+        <input type="hidden" name="TesisId" value="@Model.Id" />
+        <div class="mb-3">
+            <label for="Puan" class="form-label">Puan</label>
+            <select id="Puan" name="Puan" class="form-select" required>
+                <option value="">-- Puan seçin --</option>
+                <option value="5">5 - Çok iyi</option>
+                <option value="4">4 - İyi</option>
+                <option value="3">3 - Orta</option>
+                <option value="2">2 - Kötü</option>
+                <option value="1">1 - Çok kötü</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="Metin" class="form-label">Yorum</label>
+            <textarea id="Metin" name="Metin" class="form-control" rows="3" maxlength="500" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Gönder</button>
+    </form>
+}
+else
+{
+    <p class="mt-3">Yorum yapmak için <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Kesfet/TesisDetay/@Model.Id">giriş yap</a>.</p>
+}

@@ -17,7 +17,7 @@ namespace HaliSahaPortali.Controllers
         // /Kesfet/Tesisler?ara=...&ilce=...
         public async Task<IActionResult> Tesisler(string? ara, string? ilce)
         {
-            var sorgu = _context.Tesisler.Include(t => t.Sahalar).AsQueryable();
+            var sorgu = _context.Tesisler.Include(t => t.Sahalar).Include(t => t.Yorumlar).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(ara))
                 sorgu = sorgu.Where(t => t.Ad.ToLower().Contains(ara.ToLower()));
@@ -38,6 +38,7 @@ namespace HaliSahaPortali.Controllers
         {
             var tesis = await _context.Tesisler
                 .Include(t => t.Sahalar)
+                .Include(t => t.Yorumlar).ThenInclude(y => y.Kullanici)
                 .FirstOrDefaultAsync(t => t.Id == id);
 
             if (tesis == null) return NotFound();
